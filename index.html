@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="author" content="OneCRM Enterprises">
+<meta name="copyright" content="© 2026 OneCRM Enterprises. All rights reserved.">
+<meta name="description" content="Zoho CRM Budget Calculator and Feature Guide — OneCRM Enterprises.">
+<meta name="theme-color" content="#0d4a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OneCRM Toolkit">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d4a8a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' fill='white' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E">
+<link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d4a8a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' fill='white' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230d4a8a'/%3E%3Ctext x='90' y='125' font-family='Georgia,serif' font-size='100' font-weight='bold' fill='white' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E">
+<title>Zoho CRM Toolkit — OneCRM Enterprises</title>
+<style>
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  background: #f2f2f0;
+  color: #1a1a18;
+  min-height: 100vh;
+}
+
+/* ===== TOP NAV =====
+   Two-row layout: top row = brand + external links, bottom row = page tabs.
+   This NEVER overflows or wraps on any screen size.
+*/
+#topNav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 9999;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(0,0,0,0.13);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+}
+.nav-row1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 44px;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+}
+.nav-brand {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a18;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-brand em { color: #2d6a1f; font-style: normal; }
+.nav-brand small { font-size: 11px; font-weight: 400; color: #999; margin-left: 5px; }
+.nav-ext {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.nav-ext a {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(0,0,0,0.15);
+  background: #fff;
+  color: #5a5a57;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.12s;
+}
+.nav-ext a:hover { background: #f0f0ee; }
+.nav-ext a.red { background: #fff0f0; color: #8a1c1c; border-color: rgba(138,28,28,0.25); }
+.nav-ext a.grn { background: #ebf5de; color: #1e5c0f; border-color: rgba(30,92,15,0.3); font-weight: 600; }
+
+/* Page tab row */
+.nav-row2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  height: 38px;
+  gap: 6px;
+}
+.ntab {
+  padding: 5px 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-family: inherit;
+  background: transparent;
+  color: #888;
+  white-space: nowrap;
+  transition: background 0.13s, color 0.13s, border-color 0.13s;
+  -webkit-tap-highlight-color: transparent;
+}
+.ntab:hover { background: #f0f0ee; color: #1a1a18; }
+.ntab.tab-calc {
+  background: #e6f1fb;
+  color: #0c447c;
+  border-color: rgba(12,68,124,0.2);
+  font-weight: 600;
+}
+.ntab.tab-guide {
+  background: #ebf5de;
+  color: #1e5c0f;
+  border-color: rgba(30,92,15,0.2);
+  font-weight: 600;
+}
+
+/* Nav height = 44 + 38 = 82px total */
+.page-offset { padding-top: 82px; }
+
+/* ===== PAGES ===== */
+.pg { display: none; }
+.pg.active { display: block; }
+
+/* ===== WRAPPER ===== */
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 80px 20px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.09);
+  border-radius: 12px;
+  padding: 28px 28px;
+  margin-bottom: 0;
+}
+
+/* ===== HEADER ===== */
+.card-header { margin-bottom: 24px; }
+.card-header h1 { font-size: 22px; font-weight: 700; color: #1a1a18; margin-bottom: 6px; }
+.card-header p { font-size: 13px; color: #5a5a57; line-height: 1.65; }
+.tag-row { margin-bottom: 12px; }
+.tag {
+  display: inline-block;
+  font-size: 11px; font-weight: 600;
+  padding: 3px 10px; border-radius: 99px;
+  background: #e6f1fb; color: #0c447c;
+  margin-right: 6px;
+}
+.tag.g { background: #ebf5de; color: #1e5c0f; }
+
+/* ===== STEP LABEL ===== */
+.slbl {
+  font-size: 11px; font-weight: 700;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 10px;
+  margin-top: 22px;
+}
+.slbl:first-of-type { margin-top: 0; }
+
+/* ===== STEP 1 — PLAN BUTTONS =====
+   Uses table-layout so all 5 are always equal width in one row.
+   Table layout is the most reliable cross-browser equal-column method.
+*/
+.plan-table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 6px;
+  margin-bottom: 4px;
+}
+.plan-cell { display: table-cell; width: 20%; }
+.plan-btn {
+  display: block;
+  width: 100%;
+  padding: 11px 4px;
+  border: 1.5px solid rgba(0,0,0,0.16);
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  background: #ffffff;
+  font-family: inherit;
+  transition: border-color 0.12s, background 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.plan-btn:hover { background: #f5f5f3; }
+.plan-btn .pn {
+  display: block;
+  font-size: 12px; font-weight: 700;
+  color: #1a1a18;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.plan-btn .pb {
+  display: block;
+  font-size: 9px;
+  color: #aaa;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.plan-btn.sel {
+  background: #e6f1fb;
+  border-color: #0d4a8a;
+  border-width: 2px;
+}
+.plan-btn.sel .pn { color: #0c447c; }
+.plan-btn.sel .pb { color: #185fa5; }
+
+/* ===== STEP BLOCK ===== */
+.sblock {
+  background: #f8f8f7;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+
+/* ===== RANGE SLIDER ===== */
+.slider-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.slider-wrap input[type="range"] {
+  flex: 1;
+  height: 5px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #ccc;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  min-width: 0;
+}
+.slider-wrap input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #0d4a8a;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+.slider-wrap input[type="range"]::-moz-range-thumb {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #0d4a8a;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+}
+.slider-num {
+  font-size: 24px; font-weight: 700;
+  color: #1a1a18;
+  min-width: 34px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.slider-unit { font-size: 13px; color: #999; flex-shrink: 0; }
+.slider-note { font-size: 12px; color: #999; }
+
+/* ===== TOGGLE BUTTONS =====
+   Using <table> layout for guaranteed equal-width cells in a row.
+   No flex, no grid — table is the most reliable equal-width method.
+*/
+.tog-wrap {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  border: 1.5px solid rgba(0,0,0,0.16);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.tog-cell { display: table-cell; }
+.tog-btn {
+  display: block;
+  width: 100%;
+  padding: 10px 8px;
+  font-size: 13px; font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  border-left: 1px solid rgba(0,0,0,0.1);
+  font-family: inherit;
+  background: #ffffff;
+  color: #555;
+  transition: background 0.12s, color 0.12s;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.3;
+}
+.tog-cell:first-child .tog-btn { border-left: none; }
+.tog-btn:hover { background: #f0f0ee; }
+/* Active states — fully hardcoded hex, no variables */
+.tog-btn.on-blue  { background: #0d4a8a; color: #ffffff; font-weight: 700; }
+.tog-btn.on-green { background: #1e5c0f; color: #ffffff; font-weight: 700; }
+.tog-btn.on-pur   { background: #4a2d8a; color: #ffffff; font-weight: 700; }
+.tog-btn.on-grey  { background: #e8e8e6; color: #555; font-weight: 500; }
+
+/* ===== RESULT CARDS ===== */
+.rcard {
+  border-radius: 10px;
+  padding: 20px;
+  margin: 14px 0;
+  border: 1px solid rgba(0,0,0,0.09);
+  background: #ffffff;
+}
+.rcard.free  { background: #ebf5de; border-color: rgba(30,92,15,0.2); }
+.rcard.warn  { background: #fff0f0; border-color: rgba(163,45,45,0.2); }
+.rtitle { font-size: 16px; font-weight: 700; margin-bottom: 5px; color: #1a1a18; }
+.rtitle.free { color: #1e5c0f; }
+.rtitle.warn { color: #791f1f; }
+.rdesc { font-size: 13px; color: #5a5a57; line-height: 1.6; margin-bottom: 14px; }
+.rdesc.free { color: #1e5c0f; }
+
+/* Amount boxes — 3 across on desktop, stack on mobile */
+.amt-row { display: table; width: 100%; border-spacing: 8px; border-collapse: separate; margin-bottom: 12px; margin-left: -8px; margin-right: -8px; width: calc(100% + 16px); }
+.amt-cell { display: table-cell; vertical-align: top; }
+.amt-box {
+  background: #f4f4f2;
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.amt-box.tax { background: #ede9fb; }
+.albl { font-size: 10px; color: #999; margin-bottom: 4px; line-height: 1.4; }
+.aval { font-size: 17px; font-weight: 700; color: #1a1a18; line-height: 1.2; word-break: break-word; }
+.aval.tax { color: #4a2d8a; }
+.asub { font-size: 10px; color: #aaa; margin-top: 2px; }
+
+/* Save badge */
+.save-badge {
+  display: inline-block;
+  font-size: 11px; font-weight: 700;
+  padding: 4px 12px; border-radius: 99px;
+  background: #ebf5de; color: #1e5c0f;
+  margin-bottom: 12px;
+}
+/* Breakdown table */
+.bktable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.bktable td { padding: 7px 0; border-bottom: 1px solid rgba(0,0,0,0.06); color: #5a5a57; }
+.bktable td:last-child { text-align: right; font-weight: 700; color: #1a1a18; }
+.bktable tr:last-child td { border-bottom: none; }
+.bktable .tr-save td { color: #1e5c0f !important; }
+.bktable .tr-tax td { color: #4a2d8a !important; }
+.bktable .tr-tot td { font-size: 14px; font-weight: 700; border-top: 1.5px solid rgba(0,0,0,0.12); padding-top: 10px; color: #1a1a18 !important; }
+/* Tip */
+.tip { background: #fdf3e0; border: 1px solid rgba(122,74,0,0.22); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #7a4a00; line-height: 1.5; margin-top: 12px; }
+/* Tax note */
+.taxnote { background: #ede9fb; border: 1px solid rgba(74,45,138,0.25); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #3c3489; margin-bottom: 12px; line-height: 1.5; }
+/* Chips */
+.chips-lbl { font-size: 12px; font-weight: 600; color: #5a5a57; margin: 14px 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font-size: 11px; padding: 3px 9px; border-radius: 99px; background: #f0f0ee; color: #5a5a57; border: 1px solid rgba(0,0,0,0.1); }
+.chip.on { background: #ebf5de; color: #1e5c0f; border-color: rgba(30,92,15,0.25); }
+.chip.off { background: #fff0f0; color: #791f1f; border-color: rgba(163,45,45,0.25); opacity: 0.85; }
+
+/* ===== COMPARE TABLE ===== */
+.cmp-lbl { font-size: 11px; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: 0.07em; margin: 20px 0 10px; }
+.cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cmptbl { width: 100%; min-width: 340px; border-collapse: collapse; font-size: 13px; }
+.cmptbl th { text-align: left; padding: 8px 10px; background: #f4f4f2; font-size: 11px; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.cmptbl td { padding: 9px 10px; border-bottom: 1px solid rgba(0,0,0,0.06); color: #5a5a57; }
+.cmptbl tr:last-child td { border-bottom: none; }
+.cmptbl tr.csel { background: #e6f1fb; }
+.cmptbl tr.csel td { color: #0c447c; font-weight: 700; }
+.csel-badge { font-size: 10px; background: #0d4a8a; color: #fff; padding: 1px 6px; border-radius: 4px; margin-left: 5px; vertical-align: middle; font-weight: 600; }
+
+/* ===== FOOTER ===== */
+.foot { font-size: 11px; color: #aaa; line-height: 1.9; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,0.08); }
+.foot a { color: #0c447c; text-decoration: none; }
+.foot strong { color: #666; font-weight: 600; }
+
+/* ===== FEATURE GUIDE STYLES ===== */
+.gwrap { max-width: 800px; margin: 0 auto; padding: 20px 20px 80px; }
+.ghero { padding: 4px 0 20px; }
+.gtag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 99px; background: #deeaf8; color: #0d4a8a; border: 1px solid rgba(13,74,138,0.22); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.ghero h1 { font-family: Georgia, 'Times New Roman', serif; font-size: 26px; font-weight: normal; line-height: 1.3; margin-bottom: 10px; color: #1a1a18; }
+.ghero h1 em { color: #2d6a1f; font-style: normal; }
+.ghero p { font-size: 13px; color: #5a5a57; line-height: 1.7; margin-bottom: 12px; }
+.gbadges { display: flex; flex-wrap: wrap; gap: 6px; }
+.gbadge { font-size: 11px; padding: 3px 10px; border-radius: 99px; background: #f2f2f0; color: #5a5a57; border: 1px solid rgba(0,0,0,0.1); }
+/* Progress bar */
+.pbar { background: #fff; border-top: 1px solid rgba(0,0,0,0.08); border-bottom: 1px solid rgba(0,0,0,0.08); overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; padding: 6px 16px; margin-bottom: 24px; }
+.pbar-inner { display: inline-flex; gap: 3px; }
+.pbtn { font-size: 11px; padding: 5px 9px; border-radius: 6px; border: 1px solid transparent; background: transparent; color: #aaa; cursor: pointer; font-family: inherit; white-space: nowrap; transition: all 0.12s; -webkit-tap-highlight-color: transparent; }
+.pbtn:hover { background: #f2f2f0; color: #555; }
+.pbtn.ga { background: #f2f2f0; color: #1a1a18; border-color: rgba(0,0,0,0.12); font-weight: 600; }
+/* Feature sections */
+.fsec { margin-bottom: 32px; }
+.fsec-hdr { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.ficon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
+.ftxt h2 { font-family: Georgia, 'Times New Roman', serif; font-size: 19px; font-weight: normal; margin-bottom: 4px; color: #1a1a18; }
+.fptag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; display: inline-block; }
+.fcard { background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 10px; padding: 16px; margin-bottom: 8px; }
+.fintro { font-size: 13px; color: #5a5a57; margin-bottom: 12px; line-height: 1.6; }
+.fsteps { display: flex; flex-direction: column; }
+.fstep { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+.fstep:last-child { border-bottom: none; }
+.fstepn { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+.fstepc h4 { font-size: 13px; font-weight: 600; margin-bottom: 3px; color: #1a1a18; }
+.fstepc p { font-size: 12px; color: #5a5a57; line-height: 1.5; }
+.spath { font-size: 11px; font-family: monospace; background: #f4f4f2; padding: 2px 8px; border-radius: 4px; color: #5a5a57; display: inline-block; margin-top: 4px; border: 1px solid rgba(0,0,0,0.09); word-break: break-all; }
+.fbenefit { border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 12px; line-height: 1.6; }
+.fbenefit strong { font-weight: 700; display: block; margin-bottom: 2px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+.twocol { display: table; width: 100%; border-spacing: 8px; border-collapse: separate; margin: 8px -8px 0; width: calc(100% + 16px); }
+.twocell { display: table-cell; vertical-align: top; width: 50%; }
+.minicol { background: #f8f8f7; border-radius: 8px; padding: 10px 12px; border: 1px solid rgba(0,0,0,0.07); }
+.minicol h5 { font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #1a1a18; }
+.minicol p { font-size: 11px; color: #5a5a57; line-height: 1.5; }
+.vlink { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.11); background: #f8f8f7; text-decoration: none; color: #1a1a18; font-size: 12px; margin-top: 6px; transition: background 0.12s; -webkit-tap-highlight-color: transparent; }
+.vlink:hover { background: #ebebea; }
+.vico { width: 28px; height: 28px; border-radius: 5px; background: #cc0000; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.vico svg { width: 12px; height: 12px; fill: white; }
+.vlt { flex: 1; min-width: 0; }
+.vlt span { display: block; font-size: 10px; color: #aaa; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fdiv { border: none; border-top: 1px solid rgba(0,0,0,0.07); margin: 28px 0; }
+.gfoot { background: #fff; border-top: 1px solid rgba(0,0,0,0.08); padding: 24px 20px; text-align: center; font-size: 11px; color: #aaa; line-height: 1.9; }
+.gfoot a { color: #0d4a8a; text-decoration: none; }
+.gfoot strong { color: #666; font-weight: 600; }
+
+/* Feature colour themes */
+.cg .ficon, .cg .fstepn { background: #ebf5de; color: #1e5c0f; }
+.cg .fptag { background: #ebf5de; color: #1e5c0f; }
+.cg .fbenefit { background: #ebf5de; color: #1e5c0f; border: 1px solid rgba(30,92,15,0.2); }
+.cb .ficon, .cb .fstepn { background: #deeaf8; color: #0d4a8a; }
+.cb .fptag { background: #deeaf8; color: #0d4a8a; }
+.cb .fbenefit { background: #deeaf8; color: #0d4a8a; border: 1px solid rgba(13,74,138,0.2); }
+.ca .ficon, .ca .fstepn { background: #fdf3e0; color: #7a4a00; }
+.ca .fptag { background: #fdf3e0; color: #7a4a00; }
+.ca .fbenefit { background: #fdf3e0; color: #7a4a00; border: 1px solid rgba(122,74,0,0.2); }
+.cp .ficon, .cp .fstepn { background: #f0ecfd; color: #4a2d8a; }
+.cp .fptag { background: #f0ecfd; color: #4a2d8a; }
+.cp .fbenefit { background: #f0ecfd; color: #4a2d8a; border: 1px solid rgba(74,45,138,0.2); }
+.ct .ficon, .ct .fstepn { background: #e5f5f4; color: #0a5a5a; }
+.ct .fptag { background: #e5f5f4; color: #0a5a5a; }
+.ct .fbenefit { background: #e5f5f4; color: #0a5a5a; border: 1px solid rgba(10,90,90,0.2); }
+.cc .ficon, .cc .fstepn { background: #fdeee8; color: #8a2a1a; }
+.cc .fptag { background: #fdeee8; color: #8a2a1a; }
+.cc .fbenefit { background: #fdeee8; color: #8a2a1a; border: 1px solid rgba(138,42,26,0.2); }
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .nav-row1 { padding: 0 12px; height: 40px; }
+  .nav-brand small { display: none; }
+  .nav-ext a:not(.grn) { display: none; }
+  .nav-row2 { padding: 0 12px; height: 36px; }
+  .ntab { padding: 5px 14px; font-size: 12px; }
+  /* Nav height on mobile = 40+36 = 76px */
+  .page-offset { padding-top: 76px; }
+  .wrap, .gwrap { padding: 16px 14px 60px; }
+  .card { padding: 18px 16px; }
+  .card-header h1 { font-size: 19px; }
+  /* Plan buttons: 3 on top row, 2 on bottom — using table with wrap trick */
+  .plan-table { border-spacing: 4px; }
+  .plan-cell { display: none; }
+  .plan-cell:nth-child(-n+3) { display: table-cell; }
+  /* Show all 5 but in a different layout on mobile */
+  .plan-table { display: flex; flex-wrap: wrap; gap: 5px; border-spacing: 0; }
+  .plan-cell { display: block; flex: 1 1 calc(33.33% - 5px); min-width: 0; }
+  .plan-btn { padding: 9px 3px; }
+  .plan-btn .pb { display: none; }
+  /* Stack amounts vertically on mobile */
+  .amt-row { display: block; }
+  .amt-cell { display: block; margin-bottom: 8px; }
+  .amt-box { width: 100%; }
+  .sblock { padding: 14px 14px; }
+  .twocol { display: block; width: 100%; margin: 8px 0 0; }
+  .twocell { display: block; width: 100%; margin-bottom: 8px; }
+}
+@media (max-width: 380px) {
+  .ntab { padding: 5px 10px; font-size: 11px; }
+  .tog-btn { font-size: 12px; padding: 9px 5px; }
+  .slider-num { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== FIXED NAV ===== -->
+<div id="topNav">
+  <div class="nav-row1">
+    <a class="nav-brand" href="https://OneCRM.com" target="_blank">One<em>CRM</em><small>· Zoho CRM Toolkit</small></a>
+    <div class="nav-ext">
+      <a href="https://OneCRM.com" target="_blank">OneCRM.com ↗</a>
+      <a class="red" href="https://www.zoho.com/crm/resources/videos/" target="_blank">Zoho Videos ↗</a>
+      <a class="grn" href="https://www.zoho.com/crm/signup.html" target="_blank">Start Free ↗</a>
+    </div>
+  </div>
+  <div class="nav-row2">
+    <button class="ntab tab-calc" id="tabCalc" onclick="showPage('calc')">Budget Calculator</button>
+    <button class="ntab" id="tabGuide" onclick="showPage('guide')">Feature Guide &amp; How-to</button>
+  </div>
+</div>
+
+<!-- ===== PAGE: CALCULATOR ===== -->
+<div id="pageCalc" class="pg active page-offset">
+<div class="wrap">
+<div class="card">
+
+  <div class="card-header">
+    <div class="tag-row">
+      <span class="tag">© OneCRM Enterprises · OneCRM.com</span>
+      <span class="tag g">Prices verified from zoho.com — April 2026</span>
+    </div>
+    <h1>Zoho CRM — Budget Calculator</h1>
+    <p>Select your plan, team size, currency, billing cycle, and tax setting to see your exact monthly and yearly investment. GST/VAT shown separately so you know both the base cost and the true all-inclusive amount.</p>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="slbl">Step 1 — Choose your plan</div>
+  <div class="plan-table">
+    <div class="plan-cell"><div class="plan-btn sel" onclick="selPlan('free',this)"><span class="pn">Free</span><span class="pb">Forever free</span></div></div>
+    <div class="plan-cell"><div class="plan-btn" onclick="selPlan('std',this)"><span class="pn">Standard</span><span class="pb">Best value</span></div></div>
+    <div class="plan-cell"><div class="plan-btn" onclick="selPlan('pro',this)"><span class="pn">Professional</span><span class="pb">Growing</span></div></div>
+    <div class="plan-cell"><div class="plan-btn" onclick="selPlan('ent',this)"><span class="pn">Enterprise</span><span class="pb">Popular</span></div></div>
+    <div class="plan-cell"><div class="plan-btn" onclick="selPlan('ult',this)"><span class="pn">Ultimate</span><span class="pb">Full power</span></div></div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="slbl">Step 2 — Team size (number of users)</div>
+  <div class="sblock">
+    <div class="slider-wrap">
+      <input type="range" id="usersSlider" min="1" max="20" step="1" value="2" oninput="runCalc()">
+      <span class="slider-num" id="usersVal">2</span>
+      <span class="slider-unit">users</span>
+    </div>
+    <div class="slider-note" id="userNote">Free plan supports up to 3 users only.</div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="slbl">Step 3 — Select currency</div>
+  <div class="sblock" style="padding:14px 18px;">
+    <div class="tog-wrap">
+      <div class="tog-cell"><button class="tog-btn on-blue" id="btnIN" onclick="setCur('IN')">India (₹ INR)</button></div>
+      <div class="tog-cell"><button class="tog-btn" id="btnNL" onclick="setCur('NL')">Netherlands (€ EUR)</button></div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="slbl">Step 4 — Billing cycle</div>
+  <div class="sblock" style="padding:14px 18px;">
+    <div class="tog-wrap">
+      <div class="tog-cell"><button class="tog-btn on-green" id="btnAnn" onclick="setBill('annual')">Annual billing (save ~34%)</button></div>
+      <div class="tog-cell"><button class="tog-btn" id="btnMon" onclick="setBill('monthly')">Monthly billing</button></div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="slbl">Step 5 — Include tax?</div>
+  <div class="sblock" style="padding:14px 18px;">
+    <div class="tog-wrap">
+      <div class="tog-cell"><button class="tog-btn on-grey" id="btnTaxOff" onclick="setTax(false)">Exclude tax (base price only)</button></div>
+      <div class="tog-cell"><button class="tog-btn" id="btnTaxOn" onclick="setTax(true)">Include tax (GST 18% / VAT 21%)</button></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="taxBanner"></div>
+  <div id="resultArea"></div>
+
+  <!-- COMPARE TABLE -->
+  <div class="cmp-lbl">All plans at a glance — <span id="glanceLabel" style="text-transform:none;letter-spacing:0;font-weight:400;color:#aaa;">2 users · India · annual · excl. tax</span></div>
+  <div class="cmp-scroll">
+    <table class="cmptbl">
+      <thead><tr>
+        <th>Plan</th>
+        <th>Per user / mo</th>
+        <th id="colMonHead">Monthly total</th>
+        <th id="colYrHead">Yearly total</th>
+      </tr></thead>
+      <tbody id="cmpBody"></tbody>
+    </table>
+  </div>
+
+  <div class="foot">
+    <strong>Price source:</strong> <a href="https://www.zoho.com/crm/zohocrm-pricing.html" target="_blank">zoho.com/crm/zohocrm-pricing.html</a> (verified April 2026).<br>
+    <strong>India GST:</strong> 18% charged by Zoho on all INR prices per Indian tax law. &nbsp;<strong>Netherlands VAT:</strong> 21% BTW on EUR prices per EU regulations.<br>
+    <strong>Netherlands EUR:</strong> Approx. equivalents (~€14 Standard, ~€23 Professional, ~€40 Enterprise, ~€52 Ultimate). Confirm at zoho.com.<br>
+    <strong>Free plan:</strong> ₹0 / €0 forever — no tax. Max 3 users. All plans are pay-as-you-go, no long-term contracts.<br><br>
+    Use the <strong>Feature Guide &amp; How-to</strong> tab above for step-by-step feature instructions. &nbsp;·&nbsp;
+    <a href="https://www.zoho.com/crm/resources/videos/" target="_blank">Zoho official video tutorials</a> &nbsp;·&nbsp;
+    <a href="https://www.zoho.com/crm/signup.html" target="_blank">Start free on Zoho CRM</a><br><br>
+    <strong>© 2026 OneCRM Enterprises. All rights reserved.</strong> &nbsp;·&nbsp;
+    <a href="https://OneCRM.com" target="_blank">OneCRM.com</a> &nbsp;·&nbsp;
+    This toolkit is the intellectual property of OneCRM Enterprises. Unauthorised reproduction or redistribution is prohibited.
+  </div>
+
+</div>
+</div>
+</div>
+
+<!-- ===== PAGE: FEATURE GUIDE ===== -->
+<div id="pageGuide" class="pg page-offset">
+<div class="gwrap">
+  <div class="ghero">
+    <div class="gtag">Step-by-step feature guide</div>
+    <h1>Zoho CRM — <em>Feature Guide</em> &amp; How-to</h1>
+    <p>A plain-English walkthrough of every Zoho CRM feature — in the same order as the Budget Calculator. Each section shows exactly what to click, what it does, and why it matters for your business.</p>
+    <div class="gbadges">
+      <span class="gbadge">For new users</span>
+      <span class="gbadge">Works for any business type</span>
+      <span class="gbadge">All plans covered</span>
+    </div>
+  </div>
+</div>
+<div class="pbar">
+  <div class="pbar-inner">
+    <button class="pbtn ga" onclick="gTo('g-contacts',0)">1. Client contacts</button>
+    <button class="pbtn" onclick="gTo('g-pipeline',1)">2. Deal pipeline</button>
+    <button class="pbtn" onclick="gTo('g-tasks',2)">3. Tasks &amp; calendar</button>
+    <button class="pbtn" onclick="gTo('g-reports',3)">4. Basic reports</button>
+    <button class="pbtn" onclick="gTo('g-mobile',4)">5. Mobile app</button>
+    <button class="pbtn" onclick="gTo('g-books',5)">6. Zoho Books</button>
+    <button class="pbtn" onclick="gTo('g-dashboards',6)">7. Dashboards</button>
+    <button class="pbtn" onclick="gTo('g-forecast',7)">8. Forecasting</button>
+    <button class="pbtn" onclick="gTo('g-automation',8)">9. Automation</button>
+    <button class="pbtn" onclick="gTo('g-whatsapp',9)">10. WhatsApp</button>
+    <button class="pbtn" onclick="gTo('g-cpq',10)">11. CPQ Quotes</button>
+    <button class="pbtn" onclick="gTo('g-blueprint',11)">12. Blueprint</button>
+    <button class="pbtn" onclick="gTo('g-inventory',12)">13. Inventory</button>
+    <button class="pbtn" onclick="gTo('g-zia',13)">14. AI Zia</button>
+    <button class="pbtn" onclick="gTo('g-currency',14)">15. Multi-currency</button>
+    <button class="pbtn" onclick="gTo('g-portals',15)">16. Client portals</button>
+  </div>
+</div>
+<div class="gwrap" style="padding-top:0;">
+
+<!-- 1 -->
+<div class="fsec cg" id="g-contacts">
+  <div class="fsec-hdr"><div class="ficon">👥</div><div class="ftxt"><h2>1. Client contacts &amp; history</h2><span class="fptag">Free plan — ₹0 / €0</span></div></div>
+  <div class="fcard">
+    <p class="fintro">Your digital client address book — with full history. Every client stores their calls, emails, meetings, and project notes in one place. Never search WhatsApp or email threads again.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Go to Contacts</h4><p>Log in to Zoho CRM. In the top menu click <strong>Contacts</strong>. All clients and leads live here.</p><span class="spath">Menu → Contacts</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Add a new client</h4><p>Click <strong>+ New Contact</strong>. Fill in name, phone, email, address. Click Save.</p></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>Add notes after every meeting</h4><p>Open a contact → scroll to <strong>Notes</strong> → click <strong>Add Note</strong>. Type what was discussed.</p><span class="spath">Contact → Notes → Add Note</span></div></div>
+      <div class="fstep"><div class="fstepn">4</div><div class="fstepc"><h4>See the full timeline</h4><p>Every contact has a <strong>Timeline</strong> tab — every email, call, meeting, and note in date order.</p><span class="spath">Contact → Timeline tab</span></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>When a client calls after 6 months, open their contact and instantly see everything — what was quoted, what concerns were raised. No more digging through old chats.</div>
+  </div>
+  <a class="vlink" href="https://www.youtube.com/results?search_query=zoho+crm+contacts+management" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: Managing Contacts<span>Search on YouTube — Zoho CRM channel</span></div><span>↗</span></a>
+  <a class="vlink" href="https://www.zoho.com/crm/resources/videos/getting-started/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM Getting Started video series<span>zoho.com/crm/resources/videos/getting-started</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 2 -->
+<div class="fsec cg" id="g-pipeline">
+  <div class="fsec-hdr"><div class="ficon">📋</div><div class="ftxt"><h2>2. Deal &amp; project pipeline</h2><span class="fptag">Free plan — ₹0 / €0</span></div></div>
+  <div class="fcard">
+    <p class="fintro">A visual board showing every project at each stage. Drag projects left to right as they progress. See your entire business at a glance — no spreadsheet needed.</p>
+    <div class="twocol">
+      <div class="twocell"><div class="minicol"><h5>Suggested pipeline stages</h5><p>Enquiry → Site Visit → Proposal Sent → Proposal Accepted → Work in Progress → Handover → Completed</p></div></div>
+      <div class="twocell"><div class="minicol"><h5>What each deal card shows</h5><p>Client name, project value (₹/€), expected close date, assigned team member, current stage — all on one card.</p></div></div>
+    </div>
+    <div class="fsteps" style="margin-top:12px;">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Open Deals in Kanban view</h4><p>Click <strong>Deals</strong> in the top menu. Click the board icon (top right) to see the visual pipeline.</p><span class="spath">Menu → Deals → Kanban view</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Create a deal for each project</h4><p>Click <strong>+ New Deal</strong>. Enter project name, link the client, enter value and expected date.</p></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>Move deals as projects progress</h4><p>Drag a deal card to the next column or open the deal and change the <strong>Stage</strong> field.</p></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>Every Monday open the pipeline view — instantly see how many projects are active, which need attention, and your total revenue in progress. No spreadsheets.</div>
+  </div>
+  <a class="vlink" href="https://www.youtube.com/results?search_query=zoho+crm+deals+pipeline" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: Managing Deals and Sales Pipeline<span>Search on YouTube — Zoho CRM channel</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 3 -->
+<div class="fsec cg" id="g-tasks">
+  <div class="fsec-hdr"><div class="ficon">📅</div><div class="ftxt"><h2>3. Tasks &amp; calendar reminders</h2><span class="fptag">Free plan — ₹0 / €0</span></div></div>
+  <div class="fcard">
+    <p class="fintro">Never miss a follow-up, site visit, or payment reminder. Tasks are to-do items linked to a specific client or project. The calendar shows everything due today, this week, and this month.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Create a task from any deal or contact</h4><p>Open a deal or contact → <strong>Activities</strong> → <strong>New Task</strong>. Enter what needs doing, set a due date, assign to a team member.</p><span class="spath">Deal → Activities → New Task</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Set a reminder</h4><p>While creating the task, turn on <strong>Reminder</strong> and set it 1 day before. You receive an email and app notification.</p></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>View the calendar</h4><p>Click <strong>Activities → Calendar</strong>. See all tasks, calls, and meetings across your team in a weekly or monthly view.</p><span class="spath">Menu → Activities → Calendar</span></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>Tasks and reminders ensure your team follows up at the right time, sends invoices on schedule, and no client ever feels forgotten.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/crm/resources/videos/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: Tasks, Calls and Events<span>zoho.com/crm/resources/videos</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 4 -->
+<div class="fsec cg" id="g-reports">
+  <div class="fsec-hdr"><div class="ficon">📊</div><div class="ftxt"><h2>4. Basic sales reports</h2><span class="fptag">Free plan — ₹0 / €0</span></div></div>
+  <div class="fcard">
+    <p class="fintro">Answer questions like: How many new enquiries this month? Which team member closed the most projects? What is our total revenue this quarter? Pre-built reports are ready immediately — no setup needed.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Open Reports</h4><p>Click <strong>Reports</strong> in the top menu. A library of pre-built reports is ready — no configuration needed.</p><span class="spath">Menu → Reports</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Most useful reports</h4><p><strong>Deals by Stage</strong> — how many projects in each stage. <strong>Deals Closing This Month</strong> — expected revenue soon. <strong>Leads by Source</strong> — where clients come from.</p></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>Export or share a report</h4><p>Open any report → click <strong>Export</strong> → download as PDF or Excel. Share with your accountant instantly.</p><span class="spath">Report → Export → PDF or Excel</span></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>Instead of counting projects manually, open Reports and your business numbers are right there — updated in real time.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/crm/resources/videos/reports-and-analytics/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: Reports and Analytics<span>zoho.com/crm/resources/videos/reports-and-analytics</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 5 -->
+<div class="fsec cg" id="g-mobile">
+  <div class="fsec-hdr"><div class="ficon">📱</div><div class="ftxt"><h2>5. Mobile app</h2><span class="fptag">Free plan — ₹0 / €0</span></div></div>
+  <div class="fcard">
+    <p class="fintro">Full CRM access on your phone. Update clients from a site visit, log a call note on the spot, or check your pipeline while travelling — everything syncs instantly.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Download the app</h4><p>Search <strong>Zoho CRM</strong> on the App Store (iPhone) or Google Play (Android). Log in with your Zoho email and password.</p></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Scan a business card</h4><p>Tap <strong>+</strong> → <strong>Scan Business Card</strong>. Camera reads name, phone, email, company and creates a contact automatically.</p></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>Log a voice note</h4><p>After a meeting, open the client contact on your phone, tap <strong>Add Note</strong>, and use voice-to-text to dictate hands-free.</p></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>Your team spends most time on site. The mobile app means the CRM goes everywhere — update client info on a site visit, add notes right after a meeting.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/crm/mobile/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM Mobile App — overview and demos<span>zoho.com/crm/mobile</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 6 -->
+<div class="fsec ct" id="g-books">
+  <div class="fsec-hdr"><div class="ficon">🧾</div><div class="ftxt"><h2>6. Zoho Books — free invoicing</h2><span class="fptag" style="background:#e5f5f4;color:#0a5a5a;">Free add-on app</span></div></div>
+  <div class="fcard">
+    <p class="fintro">A separate free Zoho app for all financial paperwork — invoices, payment tracking, expenses, purchase orders. Connects to CRM contacts automatically so client data flows between the two.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Sign up for Zoho Books</h4><p>Go to <strong>zoho.com/books</strong>. Sign up with the same Zoho account email. Free plan: 1 user, up to 1,000 invoices/year.</p><span class="spath">zoho.com/books → Sign up free</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Create and send an invoice</h4><p>In Zoho Books: <strong>Invoices → New Invoice</strong>. Select the client, add line items and price, click <strong>Send</strong>. Client gets a PDF with a payment link.</p><span class="spath">Invoices → New Invoice → Send</span></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>Track payment status</h4><p>Every invoice shows: <strong>Draft, Sent, Viewed, Partially Paid, Paid, or Overdue</strong>. See exactly who owes you money and how much.</p></div></div>
+      <div class="fstep"><div class="fstepn">4</div><div class="fstepc"><h4>Record expenses</h4><p><strong>Expenses → New Expense</strong>. Log material purchases, vendor payments, site visit costs. Attach a receipt photo.</p><span class="spath">Expenses → New Expense → Attach receipt</span></div></div>
+    </div>
+    <div class="fbenefit" style="background:#e5f5f4;color:#0a5a5a;border:1px solid rgba(10,90,90,0.2);"><strong>Why this matters for your business</strong>Zoho Books gives you a real-time view of all money owed, received, and all expenses — your complete financial picture in one screen, for free.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/books/help/getting-started/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho Books Getting Started guide<span>zoho.com/books/help/getting-started</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 7 -->
+<div class="fsec cb" id="g-dashboards">
+  <div class="fsec-hdr"><div class="ficon">📈</div><div class="ftxt"><h2>7. Custom dashboards &amp; charts</h2><span class="fptag">Standard plan — ₹800 / €14 per user/month</span></div></div>
+  <div class="fcard">
+    <p class="fintro">Your business control panel — a single screen with live charts showing revenue, pipeline health, team performance, and pending tasks. Build it once, it updates automatically forever.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Open Dashboards</h4><p>Click <strong>Dashboards</strong> in the top menu. Click <strong>+ New Dashboard</strong> to create your own.</p><span class="spath">Menu → Dashboards → New Dashboard</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Add charts and KPI widgets</h4><p>Click <strong>Add Component</strong>. Choose: Bar (revenue by month), Pie (projects by type), Funnel (pipeline stages), or KPI number (total revenue this month).</p></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>Recommended widgets to start with</h4><p>Add these four: <strong>Total deal value this month</strong> (KPI), <strong>Deals by stage</strong> (funnel), <strong>New leads this week</strong> (KPI), <strong>Revenue last 6 months</strong> (bar chart).</p></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>Open your laptop in the morning and your entire business health is on one screen — no calculations, no spreadsheets.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/crm/resources/videos/reports-and-analytics/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: Dashboards and Analytics<span>zoho.com/crm/resources/videos/reports-and-analytics</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 8 -->
+<div class="fsec cb" id="g-forecast">
+  <div class="fsec-hdr"><div class="ficon">🔮</div><div class="ftxt"><h2>8. Sales forecasting</h2><span class="fptag">Standard plan — ₹800 / €14 per user/month</span></div></div>
+  <div class="fcard">
+    <p class="fintro">Predicts how much revenue your business will earn this month or quarter based on all active deals and their probability. Plan purchases and manage cash flow with confidence.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Set probability per stage</h4><p>Go to <strong>Setup → CRM Settings → Deals → Sales Stages</strong>. Assign closing probability. Example: Proposal Sent = 40%, Accepted = 80%, In Progress = 90%.</p><span class="spath">Setup → CRM Settings → Deals → Sales Stages</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>View your forecast</h4><p>Click <strong>Forecasts</strong> in the top menu. Zoho calculates: (deal value × probability) summed across all open deals.</p><span class="spath">Menu → Forecasts</span></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>Set a revenue target</h4><p>In Forecasts, click <strong>Set Target</strong>. Enter your revenue goal. Zoho shows in real time how close your pipeline is to hitting it.</p></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>Instead of guessing future revenue, forecasting shows your expected income 30–90 days ahead — confident financial decisions, not guesswork.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/crm/resources/videos/forecasting/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: Sales Forecasting<span>zoho.com/crm/resources/videos/forecasting</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 9 -->
+<div class="fsec cb" id="g-automation">
+  <div class="fsec-hdr"><div class="ficon">⚡</div><div class="ftxt"><h2>9. Automated email reminders</h2><span class="fptag">Standard plan — ₹800 / €14 per user/month</span></div></div>
+  <div class="fcard">
+    <p class="fintro">Set up rules like: "When invoice is overdue, auto-send a polite payment reminder." Set it once — it runs forever. Saves hours of manual follow-up every week.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Go to Workflow Rules</h4><p>Click <strong>Setup → Automation → Workflow Rules → + New Rule</strong>.</p><span class="spath">Setup → Automation → Workflow Rules → New Rule</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Set the trigger</h4><p>Choose what starts the automation: <strong>Deal stage changes to "Proposal Sent"</strong>, or <strong>Invoice overdue by 3 days</strong>, or <strong>New lead created</strong>.</p></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>Set the action</h4><p>Choose what happens: <strong>Send email</strong> (welcome to new lead), <strong>Create task</strong> (assign follow-up call), or <strong>Update field</strong> (mark as high priority).</p></div></div>
+      <div class="fstep"><div class="fstepn">4</div><div class="fstepc"><h4>Write your email template</h4><p><strong>Email Templates → New Template</strong>. Use merge fields like <strong>{Contact Name}</strong> so each auto-email feels personal.</p></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>Automation does your follow-ups for you — professionally, consistently, at exactly the right time — so you never lose a client or delay a payment due to forgetting.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/crm/resources/videos/automation/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: Workflow Automation<span>zoho.com/crm/resources/videos/automation</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 10 -->
+<div class="fsec cb" id="g-whatsapp">
+  <div class="fsec-hdr"><div class="ficon">💬</div><div class="ftxt"><h2>10. WhatsApp Business integration</h2><span class="fptag">Standard plan — ₹800 / €14 per user/month</span></div></div>
+  <div class="fcard">
+    <p class="fintro">Connect your WhatsApp Business number to Zoho CRM. Every message sent or received is automatically saved inside the client's contact — full conversation history in one place.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Connect WhatsApp Business</h4><p>Go to <strong>Setup → Channels → WhatsApp → Configure</strong>. Link your WhatsApp Business account.</p><span class="spath">Setup → Channels → WhatsApp → Configure</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Send a WhatsApp message from CRM</h4><p>Open any contact. Click the <strong>WhatsApp icon</strong> next to their phone number. Type and send — without leaving CRM. Message is logged automatically.</p></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>See all messages in the timeline</h4><p>Open the contact's <strong>Timeline</strong>. All WhatsApp messages appear alongside emails, calls, and notes in one chronological view.</p></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>Most clients prefer WhatsApp over email. Having all WhatsApp conversations saved in CRM means any team member can read the full client conversation history immediately.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/crm/whatsapp-crm/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: WhatsApp Integration<span>zoho.com/crm/whatsapp-crm</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 11 -->
+<div class="fsec ca" id="g-cpq">
+  <div class="fsec-hdr"><div class="ficon">📄</div><div class="ftxt"><h2>11. CPQ — configure, price, quote</h2><span class="fptag">Professional plan — ₹1,400 / €23 per user/month</span></div></div>
+  <div class="fcard">
+    <p class="fintro">Create professional quotations directly inside CRM — with your service items, pricing rules, and discounts — and send to clients as a branded PDF in one click.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Set up your price book</h4><p>Go to <strong>Setup → Products → Price Books → New Price Book</strong>. Add all your services with unit prices.</p><span class="spath">Setup → Products → Price Books</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Create a quote from a deal</h4><p>Open the client's deal → scroll to <strong>Quotes</strong> → click <strong>New Quote</strong>. Select services from your price book, adjust quantities, apply any discount.</p><span class="spath">Deal → Quotes → New Quote</span></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>Send, track, and convert to invoice</h4><p>Click <strong>Send Email</strong> to send the quote as a PDF. You see when the client opened it. When they accept, click <strong>Convert to Invoice</strong> — no retyping, one click.</p></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>Creating a project quote in Word takes 30–45 minutes. With CPQ it takes 5 minutes — automatically attached to the client's record, always accessible.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/crm/resources/videos/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: CPQ — Configure Price Quote<span>zoho.com/crm/resources/videos</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 12 -->
+<div class="fsec ca" id="g-blueprint">
+  <div class="fsec-hdr"><div class="ficon">🗺️</div><div class="ftxt"><h2>12. Blueprint process automation</h2><span class="fptag">Professional plan — ₹1,400 / €23 per user/month</span></div></div>
+  <div class="fcard">
+    <p class="fintro">A visual step-by-step guide for your team. Draw your project process once — like a flowchart — and Zoho guides every team member through each step in the correct order.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Open Blueprint builder</h4><p>Go to <strong>Setup → Process Management → Blueprint → New Blueprint</strong>. Choose the Deals module.</p><span class="spath">Setup → Process Management → Blueprint → New Blueprint</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Draw your project process</h4><p>Drag and connect stage boxes. For each transition, define what must happen before moving forward.</p></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>Team members follow the guide</h4><p>When a team member opens a deal, they see the current stage and a <strong>Next Step</strong> button. They cannot skip steps — every project follows the same professional process.</p></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>New team members immediately follow the same process as your senior team — no lengthy training. Blueprint prevents mistakes like sending an invoice before the client approved the final work.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/crm/resources/videos/blueprint/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: Blueprint Process Management<span>zoho.com/crm/resources/videos/blueprint</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 13 -->
+<div class="fsec ca" id="g-inventory">
+  <div class="fsec-hdr"><div class="ficon">📦</div><div class="ftxt"><h2>13. Inventory management</h2><span class="fptag">Professional plan — ₹1,400 / €23 per user/month</span></div></div>
+  <div class="fcard">
+    <p class="fintro">Track all your products, materials, and vendors inside CRM. Build a catalogue of everything you commonly source with prices and supplier details. Link to projects and raise purchase orders directly from CRM.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Add your products and materials</h4><p>Go to <strong>Products → New Product</strong>. Add items you frequently use with unit price and vendor name.</p><span class="spath">Menu → Products → New Product</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Add vendors</h4><p>Go to <strong>Vendors → New Vendor</strong>. Add each supplier with contact details, payment terms, and the products they supply.</p><span class="spath">Menu → Vendors → New Vendor</span></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>Create a purchase order</h4><p>Open a deal → <strong>Purchase Orders → New Purchase Order</strong>. Select vendor, add materials, send the PO by email — all from inside CRM.</p><span class="spath">Deal → Purchase Orders → New Purchase Order</span></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>Having your product catalogue in CRM means anyone on your team can raise a purchase order correctly — with the right vendor, right price, linked to the right client project.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/crm/resources/videos/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: Inventory Management<span>zoho.com/crm/resources/videos</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 14 -->
+<div class="fsec cp" id="g-zia">
+  <div class="fsec-hdr"><div class="ficon">🤖</div><div class="ftxt"><h2>14. AI sales assistant — Zia</h2><span class="fptag">Enterprise plan — ₹2,400 / €40 per user/month</span></div></div>
+  <div class="fcard">
+    <p class="fintro">Zoho's built-in AI assistant. Analyses your CRM data and gives predictions and recommendations — which leads are most likely to convert, the best time to call a client, and which deals are at risk.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Ask Zia a question</h4><p>Click the <strong>Zia icon</strong> (bottom right of screen). Type: <strong>"Which deals are most likely to close this month?"</strong> — Zia answers with a chart or list instantly.</p></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Use lead scoring predictions</h4><p>Zia assigns each lead a score (0–100) based on behaviour and similarity to your past won deals. Focus time on high-score leads first.</p></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>Act on deal predictions</h4><p>Zia tells you which deals are likely to be won or lost and why. If she marks a deal "at risk", take action before it is too late.</p></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>When you have 20+ active leads, Zia tells you where to focus — which lead to call today, which deal needs urgent attention — so your limited time has maximum impact on revenue.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/crm/zia/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: Zia AI Assistant overview and demos<span>zoho.com/crm/zia</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 15 -->
+<div class="fsec cp" id="g-currency">
+  <div class="fsec-hdr"><div class="ficon">🌍</div><div class="ftxt"><h2>15. Multi-currency (INR + EUR)</h2><span class="fptag">Enterprise plan — ₹2,400 / €40 per user/month</span></div></div>
+  <div class="fcard">
+    <p class="fintro">Serve clients in India (₹) and Netherlands (€) simultaneously. Record deals, send quotes, and track revenue in each currency — with automatic exchange rate conversion so reports always show correct totals.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Enable multi-currency</h4><p>Go to <strong>Setup → General → Currencies</strong>. Set your base currency first. Click <strong>Add Currency</strong> and add the second one.</p><span class="spath">Setup → General → Currencies → Add Currency</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Set currency per deal</h4><p>When creating a deal for a Netherlands client, change the <strong>Currency</strong> field to EUR. Both appear in your pipeline with automatic conversion to your base currency.</p></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>View combined revenue reports</h4><p>Go to <strong>Reports → Deals by Revenue</strong>. Zoho converts all deal values to your base currency — one consolidated revenue number across both countries.</p></div></div>
+    </div>
+    <div class="fbenefit"><strong>Why this matters for your business</strong>If you quote a Netherlands client in euros and an India client in rupees the same week, multi-currency means no manual conversion calculations. Your books are always accurate.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/crm/resources/videos/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: Multi-currency<span>zoho.com/crm/resources/videos</span></div><span>↗</span></a>
+</div>
+<hr class="fdiv">
+
+<!-- 16 -->
+<div class="fsec cc" id="g-portals">
+  <div class="fsec-hdr"><div class="ficon">🔐</div><div class="ftxt"><h2>16. Customer portals — client login</h2><span class="fptag">Enterprise plan — ₹2,400 / €40 per user/month</span></div></div>
+  <div class="fcard">
+    <p class="fintro">Give clients their own private login page to view their project status, download invoices and quotes, and track progress — without you sending manual updates.</p>
+    <div class="fsteps">
+      <div class="fstep"><div class="fstepn">1</div><div class="fstepc"><h4>Set up the portal</h4><p>Go to <strong>Setup → Channels → Portals → New Portal</strong>. Choose what clients can see — their own deals, quotes, invoices, and project notes only.</p><span class="spath">Setup → Channels → Portals → New Portal</span></div></div>
+      <div class="fstep"><div class="fstepn">2</div><div class="fstepc"><h4>Invite a client</h4><p>Open the client's contact record → click <strong>Send Portal Invitation</strong>. The client receives an email with a link to set their password.</p><span class="spath">Contact → Send Portal Invitation</span></div></div>
+      <div class="fstep"><div class="fstepn">3</div><div class="fstepc"><h4>What the client sees</h4><p>Only their own data: current project stage, pending quotes to approve, invoices to download, and files you have shared. Cannot see any other client.</p></div></div>
+    </div>
+    <div class="fbenefit" style="background:#fdeee8;color:#8a2a1a;border:1px solid rgba(138,42,26,0.2);"><strong>Why this matters for your business</strong>Clients often ask "Where is my project?" and "Can you resend the invoice?" With a portal they check themselves anytime — reducing interruptions to your work and signalling professionalism.</div>
+  </div>
+  <a class="vlink" href="https://www.zoho.com/crm/resources/videos/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM: Customer Portals<span>zoho.com/crm/resources/videos</span></div><span>↗</span></a>
+  <a class="vlink" href="https://www.zoho.com/crm/resources/videos/" target="_blank"><div class="vico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vlt">Zoho CRM complete video library — all 16 features<span>zoho.com/crm/resources/videos — full library</span></div><span>↗</span></a>
+</div>
+
+<div class="gfoot">
+  <strong>Zoho CRM official resources:</strong>
+  <a href="https://www.zoho.com/crm/resources/videos/" target="_blank">Video library</a> ·
+  <a href="https://www.zoho.com/crm/help/" target="_blank">Help documentation</a> ·
+  <a href="https://www.zoho.com/crm/zohocrm-pricing.html" target="_blank">Pricing page</a> ·
+  <a href="https://www.zoho.com/crm/signup.html" target="_blank">Start free</a><br>
+  This feature guide covers all Zoho CRM plans and features. Applicable to any business type or industry. Based on Zoho CRM official documentation — April 2026.<br>
+  Switch to the <strong>Budget Calculator</strong> tab above to see exact costs for your team size and currency.<br><br>
+  <strong>© 2026 OneCRM Enterprises. All rights reserved.</strong> &nbsp;·&nbsp;
+  <a href="https://OneCRM.com" target="_blank">OneCRM.com</a> &nbsp;·&nbsp;
+  This toolkit is the intellectual property of OneCRM Enterprises. Unauthorised reproduction or redistribution is prohibited.
+</div>
+</div>
+</div>
+
+<script>
+/* ===== PAGE SWITCHER ===== */
+function showPage(p) {
+  document.getElementById('pageCalc').className = 'pg page-offset' + (p==='calc' ? ' active' : '');
+  document.getElementById('pageGuide').className = 'pg page-offset' + (p==='guide' ? ' active' : '');
+  document.getElementById('tabCalc').className = 'ntab' + (p==='calc' ? ' tab-calc' : '');
+  document.getElementById('tabGuide').className = 'ntab' + (p==='guide' ? ' tab-guide' : '');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ===== GUIDE SCROLL ===== */
+var GIDS = ['g-contacts','g-pipeline','g-tasks','g-reports','g-mobile','g-books','g-dashboards','g-forecast','g-automation','g-whatsapp','g-cpq','g-blueprint','g-inventory','g-zia','g-currency','g-portals'];
+function gTo(id, idx) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var nav = document.getElementById('topNav');
+  var navH = nav ? nav.offsetHeight : 82;
+  var prog = document.querySelector('.pbar');
+  var progH = prog ? prog.offsetHeight : 38;
+  var top = el.getBoundingClientRect().top + window.pageYOffset - (navH + progH + 10);
+  window.scrollTo({top: top, behavior: 'smooth'});
+  document.querySelectorAll('.pbtn').forEach(function(b, i) { b.classList.toggle('ga', i === idx); });
+}
+window.addEventListener('scroll', function() {
+  if (!document.getElementById('pageGuide').classList.contains('active')) return;
+  var btns = document.querySelectorAll('.pbtn');
+  var cur = 0;
+  GIDS.forEach(function(id, i) {
+    var el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 150) cur = i;
+  });
+  btns.forEach(function(b, i) { b.classList.toggle('ga', i === cur); });
+}, {passive: true});
+
+/* ===== CALCULATOR DATA ===== */
+var PLANS = {
+  free: {name:'Free', desc:'Perfect to start. Client contacts, deal pipeline, basic reports and tasks. No subscription ever. Pair with Zoho Books (free) for invoicing.', mu:3, ia:0, im:0, na:0, nm:0,
+    on:['Client contacts & history','Deal & project pipeline','Tasks & calendar reminders','Basic sales reports','Mobile app (iOS & Android)','Zoho Books — free invoicing'],
+    off:['Custom dashboards','Automated workflows','Sales forecasting','AI assistant (Zia)','CPQ quotes in CRM','Multi-currency (INR+EUR)'], tip:null},
+  std:  {name:'Standard', desc:'Ideal first paid step. Custom dashboards, sales forecasting, automated reminders, WhatsApp Business, and mass email.', mu:9999, ia:800, im:1300, na:14, nm:20,
+    on:['Everything in Free','Custom dashboards & charts','Sales forecasting','Automated email reminders','WhatsApp Business integration','Mass email (250/day)','Multiple pipelines','Lead scoring'],
+    off:['CPQ quotes (need Professional)','AI assistant Zia (need Enterprise)','Multi-currency (need Enterprise)'],
+    tip:'Annual billing saves about 38% vs monthly. For 2 users in India: annual = ₹19,200/year vs ₹31,200/year monthly — saving ₹12,000/year for the exact same features.'},
+  pro:  {name:'Professional', desc:'Best for CPQ quotes directly in CRM, Blueprint process automation, email intelligence, and inventory management.', mu:9999, ia:1400, im:2100, na:23, nm:35,
+    on:['Everything in Standard','CPQ — quotes & price rules in CRM','Blueprint process automation','Email intelligence (AI summaries)','Inventory management','Google Ads integration','10GB file storage'],
+    off:['AI assistant Zia (need Enterprise)','Multi-currency (need Enterprise)','Customer portals (need Enterprise)'],
+    tip:'Annual billing saves about 33% vs monthly.'},
+  ent:  {name:'Enterprise', desc:"Zoho's most popular plan. AI assistant Zia, journey orchestration, multi-currency INR+EUR, territory management, and customer portals.", mu:9999, ia:2400, im:3000, na:40, nm:50,
+    on:['Everything in Professional','AI sales assistant (Zia)','Journey orchestration','Multi-currency (INR + EUR)','Territory management by region','Customer portals (client login)','Custom low-code functions','Wizard forms'],
+    off:['Custom AI/ML models (need Ultimate)','Data preparation (need Ultimate)'],
+    tip:"Annual billing saves 20% vs monthly. Zoho's most popular plan."},
+  ult:  {name:'Ultimate', desc:'Top tier with custom AI/ML via QuickML, data preparation, enhanced feature limits, and dedicated migration assistance.', mu:9999, ia:2600, im:3200, na:52, nm:65,
+    on:['Everything in Enterprise','Enhanced feature limits','Custom AI/ML (QuickML)','Data preparation & merging','Migration assistance from Zoho','Bespoke CRM consulting'],
+    off:[], tip:'Recommended only for large established teams with dedicated analytics needs. Not required for a startup phase.'}
+};
+var TAX = {IN:0.18, NL:0.21};
+var TAXLBL = {IN:'GST 18%', NL:'VAT 21%'};
+var TAXFULL = {IN:'India — GST at 18% is charged by Zoho on top of all INR prices per Indian tax law.', NL:'Netherlands — VAT/BTW at 21% is charged on top of EUR prices per EU regulations.'};
+var cPlan='free', cCur='IN', cBill='annual', cTax=false;
+
+function selPlan(p, el) {
+  cPlan = p;
+  document.querySelectorAll('.plan-btn').forEach(function(b) { b.classList.remove('sel'); });
+  el.classList.add('sel');
+  runCalc();
+}
+function setCur(c) {
+  cCur = c;
+  document.getElementById('btnIN').className = 'tog-btn' + (c==='IN' ? ' on-blue' : '');
+  document.getElementById('btnNL').className = 'tog-btn' + (c==='NL' ? ' on-blue' : '');
+  runCalc();
+}
+function setBill(b) {
+  cBill = b;
+  document.getElementById('btnAnn').className = 'tog-btn' + (b==='annual' ? ' on-green' : '');
+  document.getElementById('btnMon').className = 'tog-btn' + (b==='monthly' ? ' on-green' : '');
+  runCalc();
+}
+function setTax(v) {
+  cTax = v;
+  document.getElementById('btnTaxOff').className = 'tog-btn' + (!v ? ' on-grey' : '');
+  document.getElementById('btnTaxOn').className = 'tog-btn' + (v ? ' on-pur' : '');
+  runCalc();
+}
+
+/* ===== NUMBER FORMATTER — no toLocaleString, works everywhere ===== */
+function fmt(n, sym) {
+  if (n === 0) return sym === '₹' ? '₹0' : '€0';
+  var r = Math.round(n);
+  var s = r.toString();
+  if (sym === '₹') {
+    if (s.length > 3) {
+      var last3 = s.slice(-3);
+      var rest = s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+      return '₹' + rest + ',' + last3;
+    }
+    return '₹' + s;
+  }
+  return '€' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+/* ===== MAIN CALC ===== */
+function runCalc() {
+  var plan = PLANS[cPlan];
+  var users = parseInt(document.getElementById('usersSlider').value, 10);
+  document.getElementById('usersVal').textContent = users;
+  var sym = cCur === 'IN' ? '₹' : '€';
+  var rA = cCur === 'IN' ? plan.ia : plan.na;
+  var rM = cCur === 'IN' ? plan.im : plan.nm;
+  var rate = cBill === 'annual' ? rA : rM;
+  var isFree = cPlan === 'free';
+  var over = isFree && users > 3;
+  var eu = isFree ? Math.min(users, 3) : users;
+  var txR = TAX[cCur];
+  var txL = TAXLBL[cCur];
+
+  /* user note */
+  var note = document.getElementById('userNote');
+  note.textContent = isFree ? (over ? 'Free plan only supports up to 3 users — please select a paid plan.' : 'Free plan supports up to 3 users only.') : 'No user limit on this plan.';
+  note.style.color = over ? '#791f1f' : '#aaa';
+
+  /* tax banner */
+  var banner = document.getElementById('taxBanner');
+  if (cTax && !isFree) {
+    banner.innerHTML = '<div class="taxnote"><strong>Tax included in all amounts below:</strong> ' + TAXFULL[cCur] + '</div>';
+  } else if (cTax && isFree) {
+    banner.innerHTML = '<div class="taxnote">Free plan has no cost — no tax applies.</div>';
+  } else {
+    banner.innerHTML = '';
+  }
+
+  var bM = rate * eu;
+  var bY = bM * 12;
+  var txM = cTax ? bM * txR : 0;
+  var totM = bM + txM;
+  var totY = bY + (txM * 12);
+  var aA = rA * eu * 12;
+  var aMon = rM * eu * 12;
+  var sav = aMon - aA;
+  var savP = aMon > 0 ? Math.round((sav / aMon) * 100) : 0;
+
+  var html = '';
+
+  if (isFree && !over) {
+    html = '<div class="rcard free">'
+      + '<div class="rtitle free">Free plan — Zero cost, forever. No tax applies.</div>'
+      + '<div class="rdesc free">' + plan.desc + '</div>'
+      + '<div class="amt-row">'
+      + '<div class="amt-cell"><div class="amt-box"><div class="albl">Monthly cost</div><div class="aval">₹0 / €0</div><div class="asub">No subscription ever</div></div></div>'
+      + '<div class="amt-cell"><div class="amt-box"><div class="albl">Yearly cost</div><div class="aval">₹0 / €0</div><div class="asub">No subscription ever</div></div></div>'
+      + '<div class="amt-cell"><div class="amt-box"><div class="albl">Users allowed</div><div class="aval">Up to 3</div><div class="asub">Free, forever</div></div></div>'
+      + '</div>'
+      + '<div class="chips-lbl">Included in free plan</div>'
+      + '<div class="chips">'
+      + plan.on.map(function(f){return '<span class="chip on">'+f+'</span>';}).join('')
+      + plan.off.map(function(f){return '<span class="chip off">Not included: '+f+'</span>';}).join('')
+      + '</div></div>';
+  } else if (isFree && over) {
+    html = '<div class="rcard warn">'
+      + '<div class="rtitle warn">Free plan limit reached</div>'
+      + '<div class="rdesc">You selected ' + users + ' users but the Free plan only allows 3. Please choose Standard or above.</div>'
+      + '</div>';
+  } else {
+    /* amount boxes */
+    var amts = '<div class="amt-cell"><div class="amt-box"><div class="albl">Base cost / month (' + eu + ' user' + (eu>1?'s':'') + ')</div><div class="aval">' + fmt(bM,sym) + '</div><div class="asub">' + fmt(rate,sym) + ' × ' + eu + ' users</div></div></div>';
+    if (cTax) {
+      amts += '<div class="amt-cell"><div class="amt-box tax"><div class="albl">' + txL + ' per month</div><div class="aval tax">' + fmt(txM,sym) + '</div><div class="asub">Added by Zoho on invoice</div></div></div>';
+      amts += '<div class="amt-cell"><div class="amt-box tax"><div class="albl">Total / month incl. ' + txL + '</div><div class="aval tax">' + fmt(totM,sym) + '</div><div class="asub">What you actually pay</div></div></div>';
+    } else {
+      amts += '<div class="amt-cell"><div class="amt-box"><div class="albl">Total per month</div><div class="aval">' + fmt(totM,sym) + '</div><div class="asub">Excl. tax</div></div></div>';
+      amts += '<div class="amt-cell"><div class="amt-box"><div class="albl">Total per year</div><div class="aval">' + fmt(totY,sym) + '</div><div class="asub">' + (cBill==='annual'?'One annual payment':'Sum of 12 months') + '</div></div></div>';
+    }
+    /* tax rows for breakdown table */
+    var trows = cTax
+      ? '<tr class="tr-tax"><td>' + txL + ' per month (' + Math.round(txR*100) + '%)</td><td>+' + fmt(txM,sym) + '</td></tr>'
+        + '<tr class="tr-tax"><td>' + txL + ' per year</td><td>+' + fmt(txM*12,sym) + '</td></tr>'
+        + '<tr class="tr-tot"><td>TOTAL per month incl. ' + txL + '</td><td>' + fmt(totM,sym) + '</td></tr>'
+        + '<tr class="tr-tot"><td>TOTAL per year incl. ' + txL + '</td><td>' + fmt(totY,sym) + '</td></tr>'
+      : '<tr class="tr-tot"><td>Total per month (excl. tax)</td><td>' + fmt(totM,sym) + '</td></tr>'
+        + '<tr class="tr-tot"><td>Total per year (excl. tax)</td><td>' + fmt(totY,sym) + '</td></tr>';
+    html = '<div class="rcard">'
+      + '<div class="rtitle">' + plan.name + ' plan — ' + fmt(rate,sym) + '/user/month ' + (cTax ? '(+'+txL+')' : '(excl. tax)') + '</div>'
+      + '<div class="rdesc">' + plan.desc + '</div>'
+      + (cBill==='annual' && sav>0 ? '<div class="save-badge">Annual billing saves you ' + fmt(sav,sym) + '/year vs monthly (' + savP + '% off) — before tax</div>' : '')
+      + '<div class="amt-row">' + amts + '</div>'
+      + '<table class="bktable">'
+      + '<tr><td>Base rate per user per month</td><td>' + fmt(rate,sym) + '</td></tr>'
+      + '<tr><td>Number of users</td><td>' + eu + '</td></tr>'
+      + '<tr><td>Base cost per month</td><td>' + fmt(bM,sym) + '</td></tr>'
+      + '<tr><td>Base cost per year</td><td>' + fmt(bY,sym) + '</td></tr>'
+      + (cBill==='annual' && sav>0 ? '<tr class="tr-save"><td>Annual billing saving vs monthly</td><td>-' + fmt(sav,sym) + ' (' + savP + '%)</td></tr>' : '')
+      + trows
+      + '</table>'
+      + (plan.tip ? '<div class="tip">' + plan.tip + '</div>' : '')
+      + '<div class="chips-lbl">What is included in this plan</div>'
+      + '<div class="chips">'
+      + plan.on.map(function(f){return '<span class="chip on">'+f+'</span>';}).join('')
+      + plan.off.map(function(f){return '<span class="chip off">'+f+'</span>';}).join('')
+      + '</div></div>';
+  }
+
+  document.getElementById('resultArea').innerHTML = html;
+
+  /* glance label */
+  document.getElementById('glanceLabel').textContent = eu + ' user' + (eu>1?'s':'') + ' · ' + (cCur==='IN'?'India':'Netherlands') + ' · ' + cBill + ' · ' + (cTax ? 'incl. '+txL : 'excl. tax');
+  document.getElementById('colMonHead').textContent = cTax ? 'Monthly (incl. '+txL+')' : 'Monthly total';
+  document.getElementById('colYrHead').textContent = cTax ? 'Yearly (incl. '+txL+')' : 'Yearly total';
+
+  /* compare table */
+  var tbody = '';
+  var keys = ['free','std','pro','ent','ult'];
+  for (var i = 0; i < keys.length; i++) {
+    var key = keys[i];
+    var p = PLANS[key];
+    var r = cBill==='annual' ? (cCur==='IN' ? p.ia : p.na) : (cCur==='IN' ? p.im : p.nm);
+    var u = key==='free' ? Math.min(eu, 3) : eu;
+    var bm = r * u;
+    var tm = (cTax && key!=='free') ? bm * (1 + TAX[cCur]) : bm;
+    var ty = tm * 12;
+    var isSel = key === cPlan;
+    tbody += '<tr' + (isSel ? ' class="csel"' : '') + '>'
+      + '<td>' + p.name + (isSel ? '<span class="csel-badge">selected</span>' : '') + (key==='free' ? ' <small style="color:#aaa;">(max 3)</small>' : '') + '</td>'
+      + '<td>' + (r===0 ? 'Free' : fmt(r,sym)) + '</td>'
+      + '<td>' + fmt(tm,sym) + '</td>'
+      + '<td>' + fmt(ty,sym) + '</td>'
+      + '</tr>';
+  }
+  document.getElementById('cmpBody').innerHTML = tbody;
+}
+
+runCalc();
+</script>
+</body>
+</html>
